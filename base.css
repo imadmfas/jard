@@ -1,0 +1,13 @@
+@font-face{font-family:Tajawal;font-weight:500;font-display:swap;src:url(vendor/tajawal-arabic-500-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200F}
+@font-face{font-family:Tajawal;font-weight:500;font-display:swap;src:url(vendor/tajawal-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F}
+@font-face{font-family:Tajawal;font-weight:800;font-display:swap;src:url(vendor/tajawal-arabic-800-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200F}
+@font-face{font-family:Tajawal;font-weight:800;font-display:swap;src:url(vendor/tajawal-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F}
+@font-face{font-family:Tajawal;font-weight:900;font-display:swap;src:url(vendor/tajawal-arabic-900-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200F}
+@font-face{font-family:Tajawal;font-weight:900;font-display:swap;src:url(vendor/tajawal-latin-900-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F}
+:root{color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+h1,h2,h3,p{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

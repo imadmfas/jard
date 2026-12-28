@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة جرد عشيرة البوسودة في العراق</title>
+<meta name="claude:search" content="لوحة تحكم لجرد أفراد العوائل: أعداد ورسوم للأعمار والصلات، وقوائم العوائل والأفراد، وكشف الأسماء المكررة، وتصدير إلى إكسل بأنواع وألوان مختلفة.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#141414">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--cream:#F5F1E8;--sand:#E6DFCE;--ink:#141414;--orange:#F04E23;--blue:#2B2FD1;--green:#12805C;--red:#C8261B;--muted:#4A4A4A;--line:#D8D0BC}
+body{background:var(--cream);color:var(--ink);font:500 17px/1.6 Tajawal,"Segoe UI",Tahoma,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px 40px}
+.top{position:sticky;top:0;z-index:9;background:var(--ink);color:#fff}
+.top div{max-width:1040px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.top b{flex:1;font-weight:900;font-size:18px;line-height:1.3}
+.top button,.top a{min-height:44px;padding:0 16px;border-radius:22px;background:#2E2E2E;color:#fff;font-weight:800;display:flex;align-items:center;text-decoration:none}
+.top .pv{background:var(--orange);color:var(--ink);border-radius:14px;font-weight:900;font-size:14px;padding:4px 12px}
+.tabs{display:flex;gap:8px;margin:14px 0 6px;overflow-x:auto;padding:4px 2px 6px}
+.tab{flex:none;min-height:46px;padding:6px 18px;border-radius:23px;font-weight:800;border:2px solid var(--ink);background:#fff;white-space:nowrap}
+.tab.on{background:var(--ink);color:#fff}
+.tab i{font-style:normal;background:var(--orange);color:var(--ink);border-radius:10px;padding:0 8px;margin-right:6px;font-weight:900}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.stat{border-radius:20px;padding:16px;animation:pop .45s cubic-bezier(.2,1.3,.4,1) both}
+.stat:nth-child(2){animation-delay:.06s}.stat:nth-child(3){animation-delay:.12s}.stat:nth-child(4){animation-delay:.18s}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.stat b{display:block;font-size:40px;font-weight:900;line-height:1.1}.stat span{font-weight:800}
+.c1{background:var(--blue);color:#fff}.c2{background:var(--orange)}.c3{background:var(--ink);color:#fff}.c4{background:var(--sand);border:2px solid var(--ink)}
+.mini{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.mini span{background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px 14px;font-weight:800}.mini b{font-weight:900;font-size:20px;margin-left:6px}
+h2{font-size:22px;font-weight:900;margin:24px 0 10px}
+.card{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:16px;margin-bottom:12px}
+.cols{display:grid;gap:12px}
+@media(min-width:800px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.cols{grid-template-columns:1fr 1fr}.cols>div{display:flex;flex-direction:column}.cols .card{flex:1}}
+.sub{color:var(--muted);font-size:15.5px}
+.lg{display:flex;gap:18px;font-weight:800;margin-bottom:10px}.lg i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-left:6px;vertical-align:-2px}
+.pyr{display:grid;grid-template-columns:36px 1fr 78px 1fr 36px;gap:8px 6px;align-items:center;font-weight:800;font-size:14.5px}
+.pyr .l{text-align:center}.pyr .n{text-align:center}
+.pyr .m,.pyr .f{height:20px;display:flex}.pyr .m{justify-content:flex-end}
+.pyr i,.bar i{display:block;height:100%;transition:width .5s;animation:grow .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{width:0}}
+.pyr .m i{background:var(--blue);border-radius:0 4px 4px 0}.pyr .f i{background:var(--orange);border-radius:4px 0 0 4px}
+.bar{display:grid;grid-template-columns:96px 1fr 44px;gap:8px;align-items:center;font-weight:800;font-size:15px;margin-bottom:8px}.bar .r{height:20px}.bar i{background:var(--blue);border-radius:4px 0 0 4px}
+.pyr>div:hover i,.bar:hover i{filter:brightness(.8)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.row .nm{flex:1;min-width:130px;font-weight:800;font-size:18px;line-height:1.35}.row small{display:block;color:var(--muted);font-weight:500;font-size:15px}
+.no{flex:none;min-width:44px;height:44px;border-radius:14px;background:var(--ink);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;padding:0 8px}
+.pill{font-size:14px;font-weight:800;padding:4px 10px;border-radius:12px;background:var(--sand)}.pill.r{background:#FFE3DE;color:#8A1A0D}.pill.g{background:#D9F2E6;color:#0B5A40}.pill.a{background:#FFE7B8;color:#6B3F00}
+.b{min-height:46px;padding:6px 18px;border-radius:23px;font-weight:800;border:2px solid var(--ink);background:#fff}
+.b.k{background:var(--ink);color:#fff}.b.o{background:var(--orange)}.b.r{border-color:var(--red);color:var(--red)}.b.bl{background:var(--blue);color:#fff;border-color:var(--blue)}
+.b:disabled{opacity:.55}.big{width:100%;min-height:62px;border-radius:31px;font-size:21px;font-weight:900}
+input[type=text],input[type=password],input[type=search],select{width:100%;min-height:50px;border:2px solid var(--ink);border-radius:14px;background:#fff;padding:6px 12px;font-size:17px}
+label{font-weight:800;display:block}
+.flt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.flt .w{grid-column:1/-1}
+@media(min-width:800px){.flt{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(min-width:800px){.types{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ty{border:2px solid var(--ink);background:#fff;border-radius:18px;padding:12px;text-align:right;transition:transform .12s}.ty:active{transform:scale(.97)}
+.ty b{display:block;font-weight:900;font-size:18px;line-height:1.3}.ty span{font-size:14.5px;line-height:1.4;display:block;margin-top:4px}
+.ty.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.th{display:flex;flex-wrap:wrap;gap:8px}.th button{min-height:48px;border:2px solid var(--line);border-radius:14px;background:#fff;padding:4px 14px 4px 10px;font-weight:800;display:flex;gap:8px;align-items:center}.th i{width:26px;height:26px;border-radius:8px;border:1px solid #777}.th .on{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.ck{display:flex;flex-wrap:wrap;gap:8px}.ck button{min-height:44px;border-radius:22px;border:2px solid var(--line);background:#fff;padding:0 14px;font-weight:800}.ck .on{background:#DADBFA;border-color:var(--blue)}
+.pvw{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}.pvw table{border-collapse:collapse;width:100%;font-size:15px}.pvw th,.pvw td{padding:7px 10px;border:1px solid;white-space:nowrap;text-align:right}.pvw caption{font-weight:900;padding:8px;text-align:right}
+.bg{position:fixed;inset:0;background:rgba(20,20,20,.55);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--cream);width:100%;max-width:720px;max-height:90vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px 16px 24px;animation:up .3s cubic-bezier(.2,.9,.2,1) both}@keyframes up{from{transform:translateY(60%)}}
+.er{display:grid;grid-template-columns:1fr 1fr 48px;gap:8px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px;margin-bottom:8px}.er input{grid-column:1/-1}.er .b{padding:0}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.toast{position:fixed;bottom:22px;right:50%;transform:translateX(50%);background:var(--ink);color:#fff;border-radius:22px;padding:12px 22px;font-weight:800;z-index:40;width:max-content;max-width:90vw;text-align:center}
+.login{max-width:420px;margin:12vh auto;padding:0 16px}.login h1{font-size:34px;font-weight:900}.login .card{margin-top:16px;display:grid;gap:12px}
+.note{background:var(--sand);border:2px solid var(--ink);border-radius:16px;padding:10px 14px;font-weight:700;margin-top:12px}
+.foot{text-align:center;font-weight:700;font-size:15px;margin-top:30px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="app"></div><div id="ov"></div><div id="ts" role="status"></div>
+<script src="config.js"></script><script src="core.js"></script><script src="export.js"></script>
+<script>
+(function(){
+'use strict';
+var C=window.Core,X=window.Export,J=window.JARD,esc=C.esc,DEMO=!J.API,NAME=J.TRIBE||'العشيرة',$=function(i){return document.getElementById(i)};
+var app=$('app'),ov=$('ov'),T='',role='',fams=[],notdup={},closed=false,D=null,saver=null;
+var ui={tab:'sum',q:'',fs:'',fr:'',fl:'',a1:'',a2:'',fd:'',n:60,trash:false,once:true};
+var ex={type:'full',theme:'blue',cols:['seq','no','head','full','rel','sex','birth','age'],land:true,sort:'fam',fs:'',fl:'',a1:'',a2:'',once:false,fmt:'xlsx',title:'جرد '+NAME};
+try{T=sessionStorage.getItem('jard-t')||''}catch(e){}
+if(DEMO&&window.claude&&window.claude.use)window.claude.use('downloads').then(function(d){saver=d});
+
+function sample(){
+ var r=(function(s){return function(){s=(s*16807)%2147483647;return s/2147483647}})(2026),pk=function(a){return a[Math.floor(r()*a.length)]};
+ var M=['محمد','أحمد','علي','خالد','عمر','يوسف','إبراهيم','عبد الله','حسن','مصطفى','جاسم','سعد','وليد','مازن','فراس','ياسين','طه','حميد','صالح','كريم','ناصر','عادل','رعد','قاسم'],F=['فاطمة','زينب','مريم','عائشة','نور','سارة','هدى','رقية','أسماء','خديجة','سعاد','إيمان','شيماء','دعاء','حنان','آية'];
+ var out=[];
+ for(var i=0;i<64;i++){var b=1938+Math.floor(r()*62),f={id:C.newId(),no:i+1,h:pk(M)+' '+pk(M)+' '+pk(M),s:r()<.06?'أنثى':'ذكر',b:b,m:[],c:Date.now()-Math.floor(r()*9)*864e5,x:0};if(f.s==='أنثى')f.h=pk(F)+' '+pk(M)+' '+pk(M);
+  if(f.s==='ذكر')f.m.push([pk(F)+' '+pk(M)+' '+pk(M),'زوجة',Math.min(2006,b+2+Math.floor(r()*6))]);
+  var k=Math.floor(r()*7);for(var j=0;j<k;j++){var y=b+21+j*2+Math.floor(r()*2);if(y>2026)break;var g=r()<.5;f.m.push([pk(g?M:F),g?'ابن':'بنت',y])}
+  if(r()<.2)f.m.push([pk(M),'أخ',Math.min(2012,b+3)]);if(r()<.12)f.m.push([pk(F)+' '+pk(M)+' '+pk(M),'خالة',Math.max(1925,b-20)]);if(r()<.1)f.m.push([pk(F)+' '+pk(M)+' '+pk(M),'زوجة ابن',Math.min(2004,b+26)]);
+  out.push(f)}
+ out[3].h='سعد كريم ناصر';out[3].s='ذكر';out[3].b=1980;out[9].h='وليد كريم ناصر';out[9].s='ذكر';out[9].b=1984;out[9].m.push(['سعد','أخ',1980]);
+ out[20].m.push(['علي','ابن',out[20].b+4]);
+ return out}
+function ref(){var live=fams.filter(function(f){return!f.x}),ps=C.people(live,new Date().getFullYear()),d=C.duplicates(ps,notdup),b={};live.forEach(function(f){b[f.id]=f.b});D={live:live,people:ps,dups:d,odd:C.oddities(live),births:b}}
+function call(b){b.t=T;return C.api(b).then(function(r){if(r&&r.e==='auth'){out();throw 0}return r})}
+function load(){if(DEMO){role='owner';if(!fams.length)fams=sample();ref();draw();return}
+ app.innerHTML='<p class="login">جارٍ تحميل البيانات</p>';
+ call({a:'list'}).then(function(r){if(!r.ok)throw 1;fams=r.fams;notdup=r.notdup;closed=r.closed;role=r.role;ref();draw()}).catch(function(e){if(e!==0)app.innerHTML='<div class="login"><div class="card"><b>تعذّر الاتصال بالخادم</b><button class="b k" data-a="reload">إعادة المحاولة</button></div></div>'})}
+function out(){T='';try{sessionStorage.removeItem('jard-t')}catch(e){}ov.innerHTML='';login()}
+function login(m){app.innerHTML='<form class="login" id="lf"><h1>لوحة جرد '+esc(NAME)+'</h1><div class="card"><label for="pw">كلمة المرور</label><input id="pw" type="password" autocomplete="current-password"><button class="b k big">دخول</button>'+(m?'<p class="pill r" role="alert">'+m+'</p>':'')+'</div><p class="foot">برمجة البروفيسور عماد محمد فرحان السويداوي</p></form>'}
+function toast(m){$('ts').innerHTML='<div class="toast">'+esc(m)+'</div>';clearTimeout(toast.t);toast.t=setTimeout(function(){$('ts').innerHTML=''},3200)}
+
+function opt(l,v){return l.map(function(o){return'<option value="'+o[0]+'"'+(String(v)===String(o[0])?' selected':'')+'>'+o[1]+'</option>'}).join('')}
+function L(t){return/^\d+ – \d+$/.test(t)?'<bdo dir="ltr">'+t+'</bdo>':t}
+function pct(n,t){return t?Math.round(n/t*100):0}
+function vSum(){
+ var ps=ui.once?D.people.filter(function(p){return!p.dup}):D.people,n=ps.length,c=function(f){return ps.filter(f).length},m=c(function(p){return p.sex==='ذكر'}),du=D.people.length-D.people.filter(function(p){return!p.dup}).length;
+ var h='<div class="stats"><div class="stat c1"><b>'+D.live.length+'</b><span>عائلة</span></div><div class="stat c2"><b>'+n+'</b><span>'+(ui.once?'فردا بعد حذف التكرار':'سجلا مع التكرار')+'</span></div><div class="stat c3"><b>'+m+'</b><span>ذكور ('+pct(m,n)+'%)</span></div><div class="stat c4"><b>'+(n-m)+'</b><span>إناث ('+pct(n-m,n)+'%)</span></div></div>'+
+ '<div class="mini"><span><b>'+c(function(p){return p.blood})+'</b>أقارب نسب</span><span><b>'+c(function(p){return!p.blood})+'</b>مصاهرة وخؤولة</span><span><b>'+c(function(p){return p.age<18})+'</b>دون 18 سنة</span><span><b>'+c(function(p){return p.age>=60})+'</b>في الستين فأكثر</span><span><b>'+(D.live.length?(D.people.length/D.live.length).toFixed(1):0)+'</b>متوسط حجم العائلة</span></div>'+
+ '<div class="act"><button class="b'+(ui.once?' k':'')+'" data-a="once" data-v="1" aria-pressed="'+ui.once+'">كل شخص مرة واحدة</button><button class="b'+(ui.once?'':' k')+'" data-a="once" data-v="" aria-pressed="'+!ui.once+'">كل السجلات</button>'+(du?'<span class="pill a" style="align-self:center">'+du+' من السجلات مكرر</span>':'')+'</div>';
+ var A=C.AGES.map(function(){return[0,0]});ps.forEach(function(p){A[C.ageBand(p.age)][p.sex==='ذكر'?0:1]++});var mx=Math.max.apply(null,A.map(function(a){return Math.max(a[0],a[1])}).concat([1]));
+ h+='<div class="cols"><div><h2>الأعمار</h2><section class="card"><div class="lg"><span><i style="background:var(--blue)"></i>ذكور</span><span><i style="background:var(--orange)"></i>إناث</span></div><div class="pyr">'+A.map(function(a,i){var l=C.AGES[i][0];return'<span class="n">'+a[0]+'</span><div class="m" title="ذكور، '+l+': '+a[0]+'"><i style="width:'+a[0]/mx*100+'%"></i></div><span class="l">'+L(l)+'</span><div class="f" title="إناث، '+l+': '+a[1]+'"><i style="width:'+a[1]/mx*100+'%"></i></div><span class="n">'+a[1]+'</span>'}).join('')+'</div></section></div>';
+ var R={};ps.forEach(function(p){R[p.rel]=(R[p.rel]||0)+1});h+='<div><h2>الصلة برب العائلة</h2><section class="card">'+bars([C.HEAD].concat(J.RELATIONS).filter(function(r){return R[r]}).map(function(r){return[r,R[r]]}))+'</section></div></div>';
+ var B={};ps.forEach(function(p){var d=Math.floor(p.birth/10)*10;B[d]=(B[d]||0)+1});h+='<h2>عقود الميلاد</h2><section class="card">'+bars(Object.keys(B).sort().map(function(d){return[d+' – '+(+d+9),B[d]]}))+'</section>';
+ return h}
+function bars(l){var mx=Math.max.apply(null,l.map(function(x){return x[1]}).concat([1]));return l.length?l.map(function(x){return'<div class="bar" title="'+x[0]+': '+x[1]+'"><span>'+L(x[0])+'</span><div class="r"><i style="width:'+x[1]/mx*100+'%"></i></div><span>'+x[1]+'</span></div>'}).join(''):'<p class="sub">لا بيانات بعد.</p>'}
+function nz(s){return C.tokens(s).join(' ').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')}
+function vFam(){
+ var q=nz(ui.q),l=(ui.trash?fams.filter(function(f){return f.x}):D.live).filter(function(f){return!q||nz(f.h).indexOf(q)>=0||String(f.no)===ui.q.trim()});
+ return'<div class="act"><input type="search" id="q" placeholder="ابحث باسم رب العائلة أو رقمها" aria-label="بحث" value="'+esc(ui.q)+'" style="flex:1;min-width:220px">'+(fams.some(function(f){return f.x})?'<button class="b'+(ui.trash?' k':'')+'" data-a="trash">المحذوفة</button>':'')+'</div><h2>'+(ui.trash?'العوائل المحذوفة':'العوائل')+' ('+l.length+')</h2><section class="card">'+(l.length?l.slice(0,ui.n).map(function(f){return'<div class="row"><span class="no">'+f.no+'</span><div class="nm">'+esc(f.h)+'<small>مواليد '+f.b+'، '+C.count(f.m.length+1)+(f.c?'، سُجّلت '+new Date(f.c).toLocaleDateString('en-GB'):'')+'</small></div>'+(f.x?(role==='owner'?'<button class="b" data-a="restore" data-id="'+f.id+'">استرجاع</button>':''):'<button class="b" data-a="open" data-id="'+f.id+'">عرض</button>')+'</div>'}).join(''):'<p class="sub">لا توجد عوائل هنا.</p>')+'</section>'+(l.length>ui.n?'<button class="b big" data-a="more">عرض المزيد</button>':'')}
+var SEX=[['','الذكور والإناث'],['ذكر','الذكور'],['أنثى','الإناث']],LINE=[['','كل القرابات'],['1','أقارب النسب'],['0','المصاهرة والخؤولة']];
+function flt(ps,o){return ps.filter(function(p){return(!o.fs||p.sex===o.fs)&&(!o.fr||p.rel===o.fr)&&(!o.fl||p.blood===(o.fl==='1'))&&(o.a1===''||p.age>=+o.a1)&&(o.a2===''||p.age<=+o.a2)})}
+function ages(id,v,t){var l=[['',t]];for(var i=0;i<=100;i+=1)l.push([i,i+' سنة']);return'<select data-f="'+id+'" aria-label="'+t+'">'+opt(l,v)+'</select>'}
+function vPpl(){
+ var q=nz(ui.q),l=flt(D.people,ui).filter(function(p){return!q||nz(p.full).indexOf(q)>=0});
+ return'<div class="flt" style="margin-top:10px"><input class="w" type="search" id="q" placeholder="ابحث باسم الفرد" aria-label="بحث" value="'+esc(ui.q)+'"><select data-f="fs" aria-label="الجنس">'+opt(SEX,ui.fs)+'</select><select data-f="fr" aria-label="الصلة">'+opt([['','كل الصلات']].concat([C.HEAD].concat(J.RELATIONS).map(function(r){return[r,r]})),ui.fr)+'</select>'+ages('a1',ui.a1,'العمر من')+ages('a2',ui.a2,'العمر إلى')+'</div><h2>الأفراد ('+l.length+')</h2><section class="card">'+(l.length?l.slice(0,ui.n).map(function(p){return'<div class="row"><div class="nm">'+esc(p.full)+'<small>'+p.rel+(p.i?' في عائلة '+esc(p.head):'')+'، مواليد '+p.birth+'، العمر '+p.age+'</small></div>'+(p.dup?'<span class="pill a">مكرر</span>':'')+'<button class="b" data-a="open" data-id="'+p.fid+'">العائلة '+p.no+'</button></div>'}).join(''):'<p class="sub">لا نتائج.</p>')+'</section>'+(l.length>ui.n?'<button class="b big" data-a="more">عرض المزيد</button>':'')}
+function vRev(){
+ function g(x,cls,t){return'<section class="card"><span class="pill '+cls+'">'+t+'</span>'+x.list.map(function(p){return'<div class="row"><div class="nm">'+esc(p.full)+'<small>مواليد '+p.birth+'، '+p.rel+(p.i?' في عائلة '+esc(p.head):'')+'</small></div><button class="b" data-a="open" data-id="'+p.fid+'">العائلة '+p.no+'</button></div>'}).join('')+(role==='owner'?'<div class="act"><button class="b" data-a="nd" data-k="'+esc(x.sig)+'">'+(x.exact?'هما شخصان مختلفان':'راجعتها، أخفها')+'</button></div>':'')+'</section>'}
+ return'<h2>تكرار مؤكد ('+D.dups.exact.length+')</h2><p class="sub" style="margin-bottom:10px">الاسم الثلاثي والمواليد متطابقان. يُحسب الشخص مرة واحدة في الخلاصة وتبقى سجلاته كاملة.</p>'+D.dups.exact.map(function(x){return g(x,'r','مكرر')}).join('')+
+ '<h2>تكرار مشتبه به ('+D.dups.maybe.length+')</h2><p class="sub" style="margin-bottom:10px">الأسماء متقاربة ويلزم أن تنظر فيها بنفسك. هذه لا تُطرح من العدد.</p>'+D.dups.maybe.map(function(x){return g(x,'a','يحتاج مراجعة')}).join('')+
+ '<h2>مواليد تحتاج تصحيحا ('+D.odd.length+')</h2>'+(D.odd.length?'<section class="card">'+D.odd.map(function(o){return'<div class="row"><div class="nm">'+esc(o.m[0])+' في عائلة '+esc(o.f.h)+'<small>'+esc(o.why)+'</small></div><button class="b" data-a="open" data-id="'+o.f.id+'">العائلة '+o.f.no+'</button></div>'}).join('')+'</section>':'')}
+function exData(){
+ var ps=flt(D.people,ex);if(ex.once)ps=ps.filter(function(p){return!p.dup});ps=ps.slice();
+ var cmp={fam:function(a,b){return a.no-b.no||a.i-b.i},name:function(a,b){return a.full.localeCompare(b.full,'ar')},old:function(a,b){return a.birth-b.birth},young:function(a,b){return b.birth-a.birth}}[ex.sort];ps.sort(cmp);
+ return{people:ps,dups:D.dups,births:D.births}}
+function exO(){return{theme:ex.theme,cols:Object.keys(X.COLS).filter(function(k){return ex.cols.indexOf(k)>=0}),land:ex.land,title:ex.title||'الجرد',sub:'تاريخ التصدير: '+new Date().toLocaleDateString('en-GB')+(ex.once?'، كل شخص مرة واحدة':'')}}
+function vEx(){
+ var d=exData(),o=exO(),sh=X.sheets(ex.type,d,o),b=sh[0].blocks[0],t=X.THEMES[ex.theme],c=function(x){return'#'+x.slice(2)};
+ return'<h2>نوع الملف</h2><div class="types">'+Object.keys(X.TYPES).map(function(k){return'<button class="ty'+(ex.type===k?' on':'')+'" aria-pressed="'+(ex.type===k)+'" data-a="ex" data-k="type" data-v="'+k+'"><b>'+X.TYPES[k][0]+'</b><span>'+X.TYPES[k][1]+'</span></button>'}).join('')+'</div>'+
+ '<h2>اللون</h2><div class="th">'+Object.keys(X.THEMES).map(function(k){return'<button class="'+(ex.theme===k?'on':'')+'" aria-pressed="'+(ex.theme===k)+'" data-a="ex" data-k="theme" data-v="'+k+'"><i style="background:'+c(X.THEMES[k].h)+'"></i>'+X.THEMES[k].n+'</button>'}).join('')+'</div>'+
+ '<h2>من يدخل في الملف</h2><div class="flt"><select data-e="fs" aria-label="الجنس">'+opt(SEX,ex.fs)+'</select><select data-e="fl" aria-label="القرابة">'+opt(LINE,ex.fl)+'</select>'+ages('a1',ex.a1,'العمر من').replace('data-f','data-e')+ages('a2',ex.a2,'العمر إلى').replace('data-f','data-e')+'<select data-e="once" aria-label="التكرار">'+opt([['','كل السجلات'],['1','كل شخص مرة واحدة']],ex.once?'1':'')+'</select><select data-e="sort" aria-label="الترتيب">'+opt([['fam','الترتيب: حسب العائلة'],['name','الترتيب: أبجديا'],['old','الترتيب: الأكبر أولا'],['young','الترتيب: الأصغر أولا']],ex.sort)+'</select><select data-e="land" aria-label="اتجاه الورقة">'+opt([['1','ورقة أفقية A4'],['','ورقة عمودية A4']],ex.land?'1':'')+'</select><select data-e="fmt" aria-label="الصيغة">'+opt([['xlsx','ملف إكسل (xlsx)'],['csv','نص مفصول (csv)']],ex.fmt)+'</select></div>'+
+ '<h2>الأعمدة</h2><div class="ck">'+Object.keys(X.COLS).map(function(k){var n=ex.cols.indexOf(k)>=0;return'<button class="'+(n?'on':'')+'" aria-pressed="'+n+'" data-a="col" data-k="'+k+'">'+X.COLS[k][0]+'</button>'}).join('')+'</div>'+
+ '<h2><label for="et" style="font-weight:900">عنوان الملف</label></h2><input type="text" id="et" maxlength="80" value="'+esc(ex.title)+'">'+
+ '<h2>معاينة</h2><div class="pvw"><table style="background:#fff"><caption>'+esc(sh[0].name+(b&&b.title?': '+b.title:''))+'</caption>'+(b?'<thead><tr>'+b.head.map(function(h){return'<th style="background:'+c(t.h)+';color:'+c(t.t)+';border-color:'+c(t.b)+'">'+h+'</th>'}).join('')+'</tr></thead><tbody>'+b.rows.slice(0,5).map(function(r,i){return'<tr style="background:'+(i%2?c(t.z):'#fff')+'">'+r.map(function(x){return'<td style="border-color:'+c(t.b)+'">'+L(esc(x))+'</td>'}).join('')+'</tr>'}).join('')+'</tbody>':'')+'</table></div>'+
+ '<p class="sub" style="margin:8px 0 14px">'+C.count(d.people.length)+'، '+(sh.length===1?'ورقة واحدة':sh.length===2?'ورقتان':sh.length<11?sh.length+' أوراق':sh.length+' ورقة')+'.</p><button class="b o big" data-a="dl">تنزيل الملف</button>'}
+function vSet(){return'<h2>استقبال الاستمارات</h2><section class="card"><div class="row"><div class="nm">'+(closed?'الاستقبال متوقف':'الاستمارة مفتوحة للجميع')+'<small>عند الإيقاف تظهر لمن يفتح الرابط رسالة بانتهاء الاستقبال.</small></div><button class="b '+(closed?'bl':'r')+'" data-a="closed">'+(closed?'فتح الاستقبال':'إيقاف الاستقبال')+'</button></div></section><h2>كلمات المرور</h2><section class="card"><div class="flt"><select id="pr" aria-label="الحساب">'+opt([['viewer','حساب الشيخ: اطلاع وتصدير'],['owner','حساب المدير: كل الصلاحيات']],'viewer')+'</select><input type="password" id="np" autocomplete="new-password" placeholder="8 رموز على الأقل" aria-label="كلمة المرور الجديدة"><button class="b k" data-a="pass">تغيير</button></div></section>'}
+
+function draw(keep){
+ var y=scrollY,rv=D.dups.exact.length+D.dups.maybe.length+D.odd.length,tabs=[['sum','الخلاصة'],['fam','العوائل'],['ppl','الأفراد'],['rev','المراجعة'+(rv?' <i>'+rv+'</i>':'')],['ex','تصدير إكسل']];if(role==='owner')tabs.push(['set','الإعدادات']);
+ app.innerHTML='<header class="top"><div><b>لوحة جرد '+esc(NAME)+'</b>'+(DEMO?'<span class="pv">بيانات وهمية</span>':'<button data-a="reload">تحديث</button><button data-a="out">خروج</button>')+'</div></header><main class="wrap"><nav class="tabs">'+tabs.map(function(t){return'<button class="tab'+(ui.tab===t[0]?' on':'')+'" data-a="tab" data-v="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</nav>'+{sum:vSum,fam:vFam,ppl:vPpl,rev:vRev,ex:vEx,set:vSet}[ui.tab]()+'<p class="foot">برمجة البروفيسور عماد محمد فرحان السويداوي</p></main>';
+ var on=app.querySelector('.tab.on');if(on){var n=on.parentNode;n.scrollLeft+=on.getBoundingClientRect().left-n.getBoundingClientRect().left-(n.clientWidth-on.clientWidth)/2}
+ scrollTo(0,keep?y:0)}
+function fam(id){return fams.filter(function(f){return f.id===id})[0]}
+function show(f){ov.innerHTML='<div class="bg" data-a="bg"><div class="sheet" role="dialog" aria-modal="true" aria-label="تفاصيل العائلة"><h2 style="margin-top:0">العائلة '+f.no+': '+esc(f.h)+'</h2><section class="card">'+C.people([f],new Date().getFullYear()).map(function(p){return'<div class="row"><div class="nm">'+esc(p.name)+'<small>'+(p.i&&p.full!==p.name?esc(p.full)+'، ':'')+'مواليد '+p.birth+'، العمر '+p.age+'</small></div><span class="pill '+(p.blood?'g':'')+'">'+(p.rel===C.HEAD&&p.sex==='أنثى'?'ربّة العائلة':p.rel)+'</span></div>'}).join('')+'</section><div class="act">'+(role==='owner'?'<button class="b bl" data-a="edit" data-id="'+f.id+'">تعديل</button><button class="b r" data-a="del" data-id="'+f.id+'">حذف العائلة</button>':'')+'<button class="b" data-a="shut">إغلاق</button></div></div></div>'}
+var E=null;
+function yrs(v){var l=[];for(var y=C.maxYear();y>=1920;y--)l.push([y,y]);return opt(l,v)}
+function edit(){ov.innerHTML='<div class="bg"><div class="sheet" role="dialog" aria-modal="true" aria-label="تعديل"><h2 style="margin-top:0">تعديل العائلة '+E.no+'</h2><div class="er"><input type="text" data-k="h" aria-label="رب العائلة" value="'+esc(E.h)+'"><select data-k="s" aria-label="الجنس">'+opt([['ذكر','رب العائلة'],['أنثى','ربّة العائلة']],E.s)+'</select><select data-k="b" aria-label="المواليد">'+yrs(E.b)+'</select></div>'+E.m.map(function(m,i){return'<div class="er"><input type="text" data-i="'+i+'" data-k="0" aria-label="الاسم" value="'+esc(m[0])+'"><select data-i="'+i+'" data-k="1" aria-label="الصلة">'+opt((J.RELATIONS.indexOf(m[1])<0?[m[1]]:[]).concat(J.RELATIONS).map(function(r){return[r,r]}),m[1])+'</select><select data-i="'+i+'" data-k="2" aria-label="المواليد">'+yrs(m[2])+'</select><button class="b r" data-a="em" data-i="'+i+'" aria-label="حذف الفرد">×</button></div>'}).join('')+'<div class="act"><button class="b" data-a="ea">إضافة فرد</button><button class="b bl" data-a="es">حفظ التعديل</button><button class="b" data-a="shut">إلغاء</button></div></div></div>'}
+function act(b,done,msg){if(DEMO){done();ref();draw(true);toast(msg);return}
+ call(b).then(function(r){if(!r.ok){toast({short:'كلمة المرور قصيرة، اجعلها 8 رموز على الأقل',same:'اختر كلمة مختلفة عن كلمة الحساب الآخر'}[r.e]||'لم يتم الحفظ، حاول مرة أخرى');return}done();ref();draw(true);toast(msg)}).catch(function(e){if(e!==0)toast('تعذّر الاتصال، حاول مرة أخرى')})}
+function dl(el){
+ el.disabled=true;el.textContent='جارٍ إعداد الملف';var d=exData(),o=exO(),fn=(X.TYPES[ex.type][0]+' '+new Date().toLocaleDateString('en-CA')).replace(/\s+/g,'-')+'.'+ex.fmt;
+ Promise.resolve(ex.fmt==='csv'?X.csv(ex.type,d,o):X.xlsx(ex.type,d,o)).then(function(b){
+  if(saver)return saver.save({filename:fn,data:b});
+  var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},9000)
+ }).then(function(){toast('الملف جاهز')},function(){toast('لم يُنزَّل الملف، حاول مرة أخرى')}).then(function(){el.disabled=false;el.textContent='تنزيل الملف'})}
+
+document.addEventListener('submit',function(ev){ev.preventDefault();if(ev.target.id!=='lf')return;var p=$('pw').value;ev.target.querySelector('button').disabled=true;C.api({a:'login',p:p}).then(function(r){if(!r.ok){login(r.e==='locked'?'محاولات كثيرة. انتظر ربع ساعة.':'كلمة المرور غير صحيحة');return}T=r.t;try{sessionStorage.setItem('jard-t',T)}catch(e){}load()},function(){login('تعذّر الاتصال بالخادم')})});
+var tm;document.addEventListener('input',function(ev){var t=ev.target;if(t.id==='q'){clearTimeout(tm);tm=setTimeout(function(){ui.q=t.value;ui.n=60;draw(true);var q=$('q');q.focus();q.setSelectionRange(q.value.length,q.value.length)},300)}
+ if(t.id==='et')ex.title=t.value;
+ if(E&&t.dataset.k&&t.tagName!=='BUTTON'){var v=t.value;if(t.dataset.i===undefined)E[t.dataset.k]=t.dataset.k==='b'?+v:v;else E.m[+t.dataset.i][+t.dataset.k]=t.dataset.k==='2'?+v:v}});
+document.addEventListener('change',function(ev){var t=ev.target;if(t.dataset.f){ui[t.dataset.f]=t.value;ui.n=60;draw(true)}if(t.dataset.e){var k=t.dataset.e;ex[k]=k==='once'||k==='land'?!!t.value:t.value;draw(true)}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){ov.innerHTML='';E=null}});
+document.addEventListener('click',function(ev){
+ var el=ev.target.closest('[data-a]');if(!el)return;var a=el.dataset.a,v=el.dataset.v,f=el.dataset.id&&fam(el.dataset.id);
+ if(a==='bg'){if(ev.target===el)ov.innerHTML='';return}
+ if(a==='shut'){ov.innerHTML='';E=null}
+ else if(a==='tab'){ui.tab=v;ui.q='';ui.n=60;ui.trash=false;draw()}
+ else if(a==='once'){ui.once=!!v;draw(true)}
+ else if(a==='more'){ui.n+=100;draw(true)}
+ else if(a==='trash'){ui.trash=!ui.trash;draw()}
+ else if(a==='reload')load();
+ else if(a==='out')out();
+ else if(a==='open')show(f);
+ else if(a==='edit'){E=JSON.parse(JSON.stringify(f));edit()}
+ else if(a==='em'){E.m.splice(+el.dataset.i,1);edit()}
+ else if(a==='ea'){E.m.push(['','ابن',C.maxYear()]);edit();var i=ov.querySelectorAll('.er input');i[i.length-1].focus()}
+ else if(a==='es'){E.h=C.clean(E.h);E.m.forEach(function(m){m[0]=C.clean(m[0])});if(E.h.length<2||E.m.some(function(m){return m[0].length<2})){toast('أكمل الأسماء الفارغة');return}var g=E;act({a:'save',f:{id:g.id,h:g.h,s:g.s,b:g.b,m:g.m}},function(){fams[fams.indexOf(fam(g.id))]=g;ov.innerHTML='';E=null},'حُفظ التعديل')}
+ else if(a==='del'){el.dataset.a='del2';el.textContent='اضغط مرة ثانية للحذف';}
+ else if(a==='del2')act({a:'del',id:f.id},function(){f.x=1;ov.innerHTML=''},'حُذفت، ويمكن استرجاعها من «المحذوفة»');
+ else if(a==='restore')act({a:'restore',id:f.id},function(){f.x=0;ui.trash=false},'استُرجعت العائلة');
+ else if(a==='nd'){var k=el.dataset.k;act({a:'notdup',k:k},function(){notdup[k]=1},'تم')}
+ else if(a==='closed'){var c=!closed;act({a:'closed',v:c},function(){closed=c},c?'توقف الاستقبال':'فُتح الاستقبال')}
+ else if(a==='pass'){var r=$('pr').value,p=$('np').value;if(DEMO){toast('متاح بعد ربط الخادم');return}act({a:'pass',role:r,p:p},function(){if(r==='owner')setTimeout(out,1500)},'تغيرت كلمة المرور')}
+ else if(a==='ex'){ex[el.dataset.k]=v;draw(true)}
+ else if(a==='col'){var x=ex.cols.indexOf(el.dataset.k);if(x>=0){if(ex.cols.length>1)ex.cols.splice(x,1)}else ex.cols.push(el.dataset.k);draw(true)}
+ else if(a==='dl')dl(el);
+});
+if(DEMO||T)load();else login();
+})();
+</script>
+</body>
+</html>
