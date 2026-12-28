@@ -26,6 +26,7 @@
 
   // يحوّل كل نوع إلى أوراق بسيطة: {name, blocks:[{title, head, widths, rows}]}
   function sheets(type, D, o) {
+    if (type === 'raw') return D.raw;
     var ps = D.people, cols = o.cols, H = cols.map(function (k) { return COLS[k][0]; }), Wd = cols.map(function (k) { return COLS[k][1]; });
     function tbl(list, title) { return { title: title, head: H, widths: Wd, rows: list.map(function (p, i) { return cols.map(function (k) { return val(p, k, i); }); }) }; }
     function group(title, head, list, f, labels) {

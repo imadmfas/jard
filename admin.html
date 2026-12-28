@@ -64,6 +64,12 @@ label{font-weight:800;display:block}
 .sheet{background:var(--cream);width:100%;max-width:720px;max-height:90vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px 16px 24px;animation:up .3s cubic-bezier(.2,.9,.2,1) both}@keyframes up{from{transform:translateY(60%)}}
 .er{display:grid;grid-template-columns:1fr 1fr 48px;gap:8px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px;margin-bottom:8px}.er input{grid-column:1/-1}.er .b{padding:0}
 .act{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tv{position:relative;height:68vh;min-height:380px;border:2px solid var(--ink);border-radius:20px;overflow:hidden;background:#fff;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.tv.full{position:fixed;inset:0;height:auto;z-index:15;border-radius:0;border:0}
+.tv #tw{position:absolute;top:0;left:0;transform-origin:0 0;direction:ltr}.tv svg{display:block}.tv .nd{cursor:pointer}.tv .nd:hover{opacity:.8}
+.zb{position:absolute;bottom:12px;right:12px;display:flex;flex-direction:column;gap:8px}.zb button{width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;font-weight:900;font-size:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.3)}.zb svg{width:22px;height:22px}
+.fold{border:2px solid var(--ink);border-radius:18px;background:#fff;margin-top:10px;padding:0 14px}.fold summary{font-weight:900;font-size:18px;min-height:52px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none}.fold summary::after{content:"+";font-size:26px}.fold[open] summary::after{content:"−"}.fold[open]{padding-bottom:14px}.fold h3{font-size:16px;font-weight:900;margin:12px 0 6px}
+.res{max-height:38vh;overflow:auto;margin-top:8px}.res button{display:block;width:100%;text-align:right;padding:10px 12px;border-bottom:1px solid var(--line);background:#fff;font-weight:800}.res small{display:block;font-weight:500;color:var(--muted)}
 .toast{position:fixed;bottom:22px;right:50%;transform:translateX(50%);background:var(--ink);color:#fff;border-radius:22px;padding:12px 22px;font-weight:800;z-index:40;width:max-content;max-width:90vw;text-align:center}
 .login{max-width:420px;margin:12vh auto;padding:0 16px}.login h1{font-size:34px;font-weight:900}.login .card{margin-top:16px;display:grid;gap:12px}
 .note{background:var(--sand);border:2px solid var(--ink);border-radius:16px;padding:10px 14px;font-weight:700;margin-top:12px}
@@ -73,7 +79,7 @@ label{font-weight:800;display:block}
 </head>
 <body>
 <div id="app"></div><div id="ov"></div><div id="ts" role="status"></div>
-<script src="config.js?v=2"></script><script src="core.js?v=2"></script><script src="export.js?v=2"></script>
+<script src="config.js?v=2"></script><script src="core.js?v=3"></script><script src="export.js?v=3"></script><script src="vendor/d3-hierarchy.min.js"></script><script src="tree.js?v=3"></script>
 <script>
 (function(){
 'use strict';
@@ -84,23 +90,21 @@ var ex={type:'full',theme:'blue',cols:['seq','no','head','full','rel','sex','bir
 try{T=sessionStorage.getItem('jard-t')||''}catch(e){}
 if(DEMO&&window.claude&&window.claude.use)window.claude.use('downloads').then(function(d){saver=d});
 
-function sample(){
- var r=(function(s){return function(){s=(s*16807)%2147483647;return s/2147483647}})(2026),pk=function(a){return a[Math.floor(r()*a.length)]};
+function sample(){ // أنساب وهمية متصلة عبر ثلاثة أصول
+ var r=(function(s){return function(){s=(s*16807)%2147483647;return s/2147483647}})(77),pk=function(a){return a[Math.floor(r()*a.length)]};
  var M=['محمد','أحمد','علي','خالد','عمر','يوسف','إبراهيم','عبد الله','حسن','مصطفى','جاسم','سعد','وليد','مازن','فراس','ياسين','طه','حميد','صالح','كريم','ناصر','عادل','رعد','قاسم'],F=['فاطمة','زينب','مريم','عائشة','نور','سارة','هدى','رقية','أسماء','خديجة','سعاد','إيمان','شيماء','دعاء','حنان','آية'];
- var out=[];
- for(var i=0;i<64;i++){var b=1938+Math.floor(r()*62),f={id:C.newId(),no:i+1,h:pk(M)+' '+pk(M)+' '+pk(M),s:r()<.06?'أنثى':'ذكر',b:b,m:[],c:Date.now()-Math.floor(r()*9)*864e5,x:0};if(f.s==='أنثى')f.h=pk(F)+' '+pk(M)+' '+pk(M);
-  if(f.s==='ذكر')f.m.push([pk(F)+' '+pk(M)+' '+pk(M),'زوجة',Math.min(2006,b+2+Math.floor(r()*6))]);
-  var k=Math.floor(r()*7);for(var j=0;j<k;j++){var y=b+21+j*2+Math.floor(r()*2);if(y>2026)break;var g=r()<.5;f.m.push([pk(g?M:F),g?'ابن':'بنت',y])}
-  if(r()<.2)f.m.push([pk(M),'أخ',Math.min(2012,b+3)]);if(r()<.12)f.m.push([pk(F)+' '+pk(M)+' '+pk(M),'خالة',Math.max(1925,b-20)]);if(r()<.1)f.m.push([pk(F)+' '+pk(M)+' '+pk(M),'زوجة ابن',Math.min(2004,b+26)]);
-  out.push(f)}
- out[3].h='سعد كريم ناصر';out[3].s='ذكر';out[3].b=1980;out[9].h='وليد كريم ناصر';out[9].s='ذكر';out[9].b=1984;out[9].m.push(['سعد','أخ',1980]);
- out[20].m.push(['علي','ابن',out[20].b+4]);
- return out}
-function ref(){var live=fams.filter(function(f){return!f.x}),ps=C.people(live,new Date().getFullYear()),d=C.duplicates(ps,notdup),b={};live.forEach(function(f){b[f.id]=f.b});D={live:live,people:ps,dups:d,odd:C.oddities(live),births:b}}
+ var out=[],three=function(){return pk(F)+' '+pk(M)+' '+pk(M)};
+ function man(ch,b,g){var f={id:C.newId(),no:0,h:ch.slice(0,4).join(' '),s:'ذكر',b:b,m:[[three(),'زوجة',Math.min(2006,b+2+Math.floor(r()*6))]],c:Date.now()-Math.floor(r()*9)*864e5,x:0},used={};used[ch[0]]=1;out.push(f);
+  var k=2+Math.floor(r()*4);for(var i=0;i<k;i++){var y=b+22+i*3+Math.floor(r()*2);if(y>2026)break;var boy=r()<.58,n=pk(boy?M:F),t=0;while(used[n]&&t++<9)n=pk(boy?M:F);if(used[n])continue;used[n]=1;
+   if(boy&&y<1998&&g<3){man([n].concat(ch),y,g+1);if(r()<.25)f.m.push([n,'ابن',y])}else if(boy||y>1996||r()<.6)f.m.push([n,boy?'ابن':'بنت',y])}}
+ man(['صالح','حمد','عبد الله','فرحان'],1942,1);man(['ناصر','حمد','عبد الله','فرحان'],1946,1);man(['كريم','جاسم','سويد'],1940,1);
+ out.push({id:C.newId(),no:0,h:'فاطمة كريم جاسم',s:'أنثى',b:1968,m:[['زيد سعد محمود','ابن',1990],['نور سعد محمود','بنت',1994]],c:Date.now(),x:0});
+ out[1].m.push(['ليث','حفيد',2019]);out[2].m.push(['سلمان','ابن',out[2].b+4]);out.forEach(function(f,i){f.no=i+1});return out}
+function ref(){var live=fams.filter(function(f){return!f.x}),ps=C.people(live,new Date().getFullYear()),d=C.duplicates(ps,notdup),b={};live.forEach(function(f){b[f.id]=f.b});D={live:live,people:ps,dups:d,odd:C.oddities(live),births:b};TR=null}
 function call(b){b.t=T;return C.api(b).then(function(r){if(r&&r.e==='auth'){out();throw 0}return r})}
-function load(){if(DEMO){role='owner';if(!fams.length)fams=sample();ref();draw();return}
+function load(){if(DEMO){role='owner';if(!fams.length){fams=sample();ovr=loc()}ref();draw();return}
  app.innerHTML='<p class="login">جارٍ تحميل البيانات</p>';
- call({a:'list'}).then(function(r){if(!r.ok)throw 1;fams=r.fams;notdup=r.notdup;closed=r.closed;role=r.role;ref();draw()}).catch(function(e){if(e!==0)app.innerHTML='<div class="login"><div class="card"><b>تعذّر الاتصال بالخادم</b><button class="b k" data-a="reload">إعادة المحاولة</button></div></div>'})}
+ call({a:'list'}).then(function(r){if(!r.ok)throw 1;fams=r.fams;notdup=r.notdup;srv=!!r.tree;ovr=r.tree||loc();closed=r.closed;role=r.role;ref();draw();var l=loc(),lk=Object.keys(l);if(srv&&role==='owner'&&lk.length)put(lk.map(function(k){return[k,l[k]]}),'نُقلت تعديلات الشجرة إلى الخادم')}).catch(function(e){if(e!==0)app.innerHTML='<div class="login"><div class="card"><b>تعذّر الاتصال بالخادم</b><button class="b k" data-a="reload">إعادة المحاولة</button></div></div>'})}
 function out(){T='';try{sessionStorage.removeItem('jard-t')}catch(e){}ov.innerHTML='';login()}
 function login(m){app.innerHTML='<form class="login" id="lf"><h1>لوحة جرد '+esc(NAME)+'</h1><div class="card"><label for="pw">كلمة المرور</label><input id="pw" type="password" autocomplete="current-password"><button class="b k big">دخول</button>'+(m?'<p class="pill r" role="alert">'+m+'</p>':'')+'</div><p class="foot">برمجة البروفيسور عماد محمد فرحان السويداوي</p></form>'}
 function toast(m){$('ts').innerHTML='<div class="toast">'+esc(m)+'</div>';clearTimeout(toast.t);toast.t=setTimeout(function(){$('ts').innerHTML=''},3200)}
@@ -148,13 +152,99 @@ function vEx(){
  '<h2><label for="et" style="font-weight:900">عنوان الملف</label></h2><input type="text" id="et" maxlength="80" value="'+esc(ex.title)+'">'+
  '<h2>معاينة</h2><div class="pvw"><table style="background:#fff"><caption>'+esc(sh[0].name+(b&&b.title?': '+b.title:''))+'</caption>'+(b?'<thead><tr>'+b.head.map(function(h){return'<th style="background:'+c(t.h)+';color:'+c(t.t)+';border-color:'+c(t.b)+'">'+h+'</th>'}).join('')+'</tr></thead><tbody>'+b.rows.slice(0,5).map(function(r,i){return'<tr style="background:'+(i%2?c(t.z):'#fff')+'">'+r.map(function(x){return'<td style="border-color:'+c(t.b)+'">'+L(esc(x))+'</td>'}).join('')+'</tr>'}).join('')+'</tbody>':'')+'</table></div>'+
  '<p class="sub" style="margin:8px 0 14px">'+C.count(d.people.length)+'، '+(sh.length===1?'ورقة واحدة':sh.length===2?'ورقتان':sh.length<11?sh.length+' أوراق':sh.length+' ورقة')+'.</p><button class="b o big" data-a="dl">تنزيل الملف</button>'}
+// ---------- شجرة النسب ----------
+var ovr={},srv=false,TR=null,DR=null,P=window.Tree,tz={k:1,x:0,y:0},mode=null;
+var to={lay:'natural',theme:'green',shape:'leaf',line:'curve',who:'',birth:false,wives:false,nm:'auto',depth:0,min:1,root:'',frame:true,title:'شجرة '+NAME,tribe:NAME.replace(' في العراق',''),fold:{},paper:'A3'};
+try{var sv=JSON.parse(localStorage.getItem('jard-to'));if(sv)for(var kk in sv)if(kk in to)to[kk]=sv[kk]}catch(e){}
+function keepO(){try{localStorage.setItem('jard-to',JSON.stringify(to))}catch(e){}}
+function loc(){try{return JSON.parse(localStorage.getItem('jard-ov'))||{}}catch(e){return{}}}
+function tree(){return TR=TR||P.build(D.people,D.dups,ovr)}
+function btn(k,v,t){return'<button class="'+(String(to[k])===String(v)?'on':'')+'" aria-pressed="'+(String(to[k])===String(v))+'" data-a="to" data-k="'+k+'" data-v="'+v+'">'+t+'</button>'}
+function vTree(){
+ var t=tree(),rs=t.roots.filter(function(r){return!r.hide}),warn=t.list.filter(function(o){return o.warn}),E=function(o,f){return Object.keys(o).map(f).join('')};
+ if(to.root&&!t.get(to.root))to.root='';
+ return'<h2>شجرة النسب</h2><div class="types">'+E(P.LAY,function(k){return'<button class="ty'+(to.lay===k?' on':'')+'" aria-pressed="'+(to.lay===k)+'" data-a="to" data-k="lay" data-v="'+k+'"><b>'+P.LAY[k][0]+'</b><span>'+P.LAY[k][1]+'</span></button>'})+'</div>'+
+ '<div class="flt" style="margin:12px 0"><select data-t="root" class="w" aria-label="بداية الشجرة">'+opt([['','العشيرة كلها ('+rs.length+' فروع)']].concat((to.root&&rs.indexOf(t.get(to.root))<0?[t.get(to.root)]:[]).concat(rs.filter(function(r){return r.n>1})).slice(0,200).map(function(r){return[r.id,'فرع '+esc(P.fullOf(r))+' ('+r.n+')']})),to.root)+'</select></div>'+
+ '<div class="tv" id="tv"><div id="tw"></div><div class="zb"><button data-a="zf" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button data-a="zi" aria-label="تكبير">+</button><button data-a="zo" aria-label="تصغير">−</button><button data-a="z0" aria-label="إظهار الشجرة كلها"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="1.5"/></svg></button></div></div>'+
+ '<p class="sub" style="margin-top:8px">'+(role==='owner'?'اضغط أي اسم لتعديله أو ربطه أو إضافة ابن أو أب له. ':'')+'الإطار المتقطع: جدّ استُخرج من سلسلة الأسماء ولم يُسجَّل في الجرد.</p>'+
+ (role==='owner'&&!srv&&!DEMO?'<p class="note">تعديلات الشجرة تُحفظ الآن على هذا الجهاز وحده، إلى أن تُحدَّث شيفرة الخادم.</p>':'')+
+ '<details class="fold" data-d="f1"'+(ui.f1?' open':'')+'><summary>التصميم والتنسيق</summary><h3>الألوان</h3><div class="th">'+E(P.THEME,function(k){return'<button class="'+(to.theme===k?'on':'')+'" aria-pressed="'+(to.theme===k)+'" data-a="to" data-k="theme" data-v="'+k+'"><i style="background:linear-gradient(90deg,'+P.THEME[k].m+' 50%,'+P.THEME[k].bg+' 50%)"></i>'+P.THEME[k].n+'</button>'})+'</div><h3>شكل الاسم</h3><div class="ck">'+E(P.SHAPE,function(k){return btn('shape',k,P.SHAPE[k])})+'</div><h3>الخطوط</h3><div class="ck">'+E(P.LINE,function(k){return btn('line',k,P.LINE[k])})+'</div><h3>الإطار</h3><div class="ck">'+btn('frame','true','إطار مزخرف')+btn('frame','false','بلا إطار')+'</div><h3><label for="tt">عنوان الشجرة</label></h3><input type="text" id="tt" maxlength="70" value="'+esc(to.title)+'"></details>'+
+ '<details class="fold" data-d="f2"'+(ui.f2?' open':'')+'><summary>ما يظهر فيها</summary><h3>الأفراد</h3><div class="ck">'+btn('who','','ذكور وإناث')+btn('who','m','الذكور فقط')+'</div><h3>الاسم</h3><div class="ck">'+btn('nm','auto','الاسم الأول')+btn('nm','full','الاسم الكامل')+'</div><h3>تفاصيل</h3><div class="ck"><button class="'+(to.birth?'on':'')+'" aria-pressed="'+to.birth+'" data-a="tg" data-k="birth">المواليد</button><button class="'+(to.wives?'on':'')+'" aria-pressed="'+to.wives+'" data-a="tg" data-k="wives">الزوجات</button></div><h3>عدد الأجيال</h3><div class="ck">'+[[0,'الكل'],[2,'جيلان'],[3,'3'],[4,'4'],[5,'5'],[6,'6']].map(function(x){return btn('depth',x[0],x[1])}).join('')+'</div><h3>الفروع الصغيرة</h3><div class="ck">'+btn('min',1,'إظهار الجميع')+btn('min',2,'إخفاء المنفردين')+btn('min',5,'5 أسماء فأكثر')+'</div></details>'+
+ (role==='owner'?'<details class="fold" data-d="f3"'+(ui.f3?' open':'')+'><summary>الفروع غير المرتبطة ('+rs.length+')</summary><p class="sub">الاسم الثلاثي لا يوصل إلى الجد الجامع. اربط كل فرع بأبيه أو بجدّه حتى تجتمع الشجرة.</p><div class="act"><button class="b k" data-a="tadd">إضافة جدّ جامع</button>'+(hid().length?'<button class="b" data-a="tshow">إرجاع المخفيين ('+hid().length+')</button>':'')+'</div>'+rs.slice(0,60).map(function(r){return'<div class="row"><div class="nm">'+esc(P.fullOf(r))+'<small>'+(r.n===1?'اسم واحد':r.n+' أسماء')+(r.kids.length?'، من أبنائه: '+esc(r.kids.slice(0,3).map(function(k){return k.name}).join('، ')):'')+'</small></div><button class="b" data-a="tlink" data-id="'+esc(r.id)+'">ربط بأب</button></div>'}).join('')+(rs.length>60?'<p class="sub">تظهر أكبر 60 فرعا.</p>':'')+(warn.length?'<h3>يحتاج تحديد الأب ('+warn.length+')</h3>'+warn.map(function(r){return'<div class="row"><div class="nm">'+esc(P.fullOf(r))+'<small>'+r.warn+'</small></div><button class="b" data-a="tlink" data-id="'+esc(r.id)+'">تحديد الأب</button></div>'}).join(''):'')+'</details>':'')+
+ '<h2>إخراج الشجرة</h2><section class="card"><label for="tp">حجم الورق</label><select id="tp" data-t="paper" style="max-width:260px">'+opt(Object.keys(P.PAPER).map(function(k){return[k,k+' ('+P.PAPER[k].join(' × ')+' ملم)']}),to.paper)+'</select><p class="sub" id="fitmsg" style="margin:8px 0"></p><div class="act"><button class="b o" data-a="tdl" data-v="pdf">ملف PDF للطباعة</button><button class="b k" data-a="tdl" data-v="png">صورة PNG</button><button class="b" data-a="tdl" data-v="svg">ملف SVG للمطابع</button><button class="b" data-a="tdl" data-v="xlsx">جدول إكسل</button></div></section>'}
+function paint(){
+ var o={};for(var k in to)o[k]=to[k];o.depth=+to.depth;o.min=+to.min;o.frame=String(to.frame)==='true';
+ var go=function(){if(ui.tab!=='tree'||!$('tw'))return;DR=P.draw(tree(),o);$('tw').innerHTML=DR.svg;$('tv').style.background=P.THEME[to.theme].bg;var g=DR.w+'x'+DR.h;if(tz.g!==g){tz.g=g;zfit()}else ztf();
+  var f=P.fit(DR,to.paper);$('fitmsg').textContent='ارتفاع الخط على ورق '+to.paper+' نحو '+f.mm.toFixed(1)+' ملم. '+(f.mm<2?'صغير يصعب على كبار السن قراءته: اختر ورقا أكبر، أو اطبع كل فرع وحده.':'مناسب للقراءة.')};
+ if(document.fonts&&document.fonts.load)Promise.all(['500 20px Tajawal','800 20px Tajawal','900 20px Tajawal'].map(function(x){return document.fonts.load(x,'محمد 1')})).then(go,go);else go()}
+function ztf(){$('tw').style.transform='translate('+tz.x+'px,'+tz.y+'px) scale('+tz.k+')'}
+function zfit(){var v=$('tv');tz.k=Math.min(v.clientWidth/DR.w,v.clientHeight/DR.h)*.98;tz.x=(v.clientWidth-DR.w*tz.k)/2;tz.y=(v.clientHeight-DR.h*tz.k)/2;ztf()}
+function zoom(f,cx,cy){var v=$('tv');if(cx===undefined){cx=v.clientWidth/2;cy=v.clientHeight/2}var k=Math.max(.02,Math.min(6,tz.k*f));f=k/tz.k;tz.x=cx-(cx-tz.x)*f;tz.y=cy-(cy-tz.y)*f;tz.k=k;ztf()}
+var pts={},moved=0,down=null;
+app.addEventListener('pointerdown',function(e){var v=e.target.closest('#tv');if(!v||e.target.closest('.zb'))return;if(!Object.keys(pts).length){moved=0;down=e.target.closest('.nd')}else moved=99;pts[e.pointerId]=[e.clientX,e.clientY];try{v.setPointerCapture(e.pointerId)}catch(x){}});
+app.addEventListener('pointermove',function(e){var p=pts[e.pointerId];if(!p||!$('tv'))return;var ks=Object.keys(pts),r=$('tv').getBoundingClientRect();
+ if(ks.length===1){tz.x+=e.clientX-p[0];tz.y+=e.clientY-p[1];moved+=Math.abs(e.clientX-p[0])+Math.abs(e.clientY-p[1]);pts[e.pointerId]=[e.clientX,e.clientY];ztf()}
+ else{var q=pts[ks.filter(function(k){return k!=e.pointerId})[0]],d0=Math.hypot(p[0]-q[0],p[1]-q[1]),d1=Math.hypot(e.clientX-q[0],e.clientY-q[1]);pts[e.pointerId]=[e.clientX,e.clientY];if(d0)zoom(d1/d0,(e.clientX+q[0])/2-r.left,(e.clientY+q[1])/2-r.top)}});
+function pup(e){if(!pts[e.pointerId])return;delete pts[e.pointerId];if(e.type==='pointerup'&&down&&moved<8&&!Object.keys(pts).length){var id=down.getAttribute('data-n');down=null;setTimeout(function(){nodeSheet(tree().get(id))},0)}}
+app.addEventListener('pointerup',pup);app.addEventListener('pointercancel',pup);
+app.addEventListener('wheel',function(e){var v=e.target.closest('#tv');if(!v)return;e.preventDefault();var r=v.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+app.addEventListener('toggle',function(e){if(e.target.dataset&&e.target.dataset.d)ui[e.target.dataset.d]=e.target.open},true);
+function sht(t,h){ov2('<div class="bg" data-a="bg"><div class="sheet" role="dialog" aria-modal="true" aria-label="'+esc(t)+'"><h2 style="margin-top:0">'+esc(t)+'</h2>'+h+'</div></div>')}
+function ov2(h){$('ov').innerHTML=h}
+function nodeSheet(o){if(!o)return;var id=esc(o.id),w=role==='owner',f=to.fold[o.id];
+ sht(o.name,'<section class="card"><p style="font-weight:800">'+esc(P.lineage(o))+'</p><p class="sub">'+[o.b?'مواليد '+o.b:'',o.kids.length?'أبناؤه المسجلون: '+o.kids.length:'',o.n>1?'ذريته: '+(o.n-1):'',o.wives.length?'الزوجات: '+esc(o.wives.join('، ')):'',o.real?'مسجل في الجرد':o.own?'أضفته أنت':'مستخرج من سلسلة الأسماء'].filter(Boolean).join('، ')+'</p>'+(o.warn?'<p class="pill a">'+o.warn+'</p>':'')+'</section>'+
+ '<div class="act"><button class="b" data-a="troot" data-id="'+id+'">اعرض هذا الفرع وحده</button>'+(o.kids.length?'<button class="b" data-a="tfold" data-id="'+id+'">'+(f?'إظهار أبنائه':'طيّ أبنائه')+'</button>':'')+(o.real&&o.rec?'<button class="b" data-a="open" data-id="'+o.rec.fid+'">سجله في الجرد</button>':'')+'</div>'+
+ (w?'<h2>تعديل</h2><section class="card" style="display:grid;gap:10px"><label for="nn">الاسم في الشجرة</label><input type="text" id="nn" maxlength="60" value="'+esc(o.name)+'"><div class="flt" style="grid-template-columns:1fr 1fr"><input type="text" id="nb" inputmode="numeric" maxlength="4" placeholder="سنة الميلاد" aria-label="سنة الميلاد" value="'+(o.b||'')+'"><select id="nl" aria-label="الحال">'+opt([['','على قيد الحياة أو غير محدد'],['1','متوفى']],o.dead?'1':'')+'</select></div><button class="b bl" data-a="tsave" data-id="'+id+'">حفظ</button></section>'+
+ '<div class="act"><button class="b" data-a="tkid" data-g="ذكر" data-id="'+id+'">إضافة ابن</button><button class="b" data-a="tkid" data-g="أنثى" data-id="'+id+'">إضافة بنت</button><button class="b" data-a="tlink" data-id="'+id+'">'+(o.pa?'تغيير الأب':'ربط بأب')+'</button><button class="b" data-a="tup" data-id="'+id+'">إضافة أب فوقه</button><button class="b" data-a="tsame" data-id="'+id+'">هو شخص آخر مكرر</button>'+(o.pa?'<button class="b" data-a="tcut" data-id="'+id+'">فصله عن أبيه</button>':'')+'<button class="b r" data-a="thide" data-id="'+id+'">'+(o.own?'حذف':'إخفاء من الشجرة')+'</button>'+(o.ed&&!o.own||o.merged?'<button class="b" data-a="tundo" data-id="'+id+'">إلغاء تعديلاتي عليه</button>':'')+'</div>':'')+
+ '<div class="act"><button class="b k" data-a="shut">إغلاق</button></div>')}
+function hid(){return tree().list.filter(function(o){return o.hide})}
+// اختيار شخص: للأب أو للدمج
+function pick(o,m){mode={o:o,m:m};sht(m==='p'?'من أبو '+o.name+'؟':'من هو '+o.name+' نفسه؟','<input type="search" id="pq" placeholder="ابحث بالاسم" aria-label="بحث"><div class="res card" id="pr2" style="padding:0"></div><div class="act">'+(m==='p'?'<button class="b" data-a="tup" data-id="'+esc(o.id)+'">الأب غير موجود، أضفه</button>':'')+'<button class="b k" data-a="shut">إلغاء</button></div>');pres('')}
+function pres(q){var o=mode.o,s={},st=[o];while(st.length){var x=st.pop();s[x.id]=1;st=st.concat(x.kids)}q=nz(q);
+ var l=tree().list.filter(function(t){return!s[t.id]&&!t.hide&&(mode.m!=='p'||t.sex==='ذكر')&&(mode.m!=='s'||t.sex===o.sex)&&(!q||nz(P.fullOf(t)).indexOf(q)>=0)});
+ if(mode.m==='s'&&!q)l.sort(function(a,b){return(nz(b.name)===nz(o.name))-(nz(a.name)===nz(o.name))});else l.sort(function(a,b){return b.n-a.n});
+ $('pr2').innerHTML=l.slice(0,40).map(function(t){return'<button data-a="tpick" data-id="'+esc(t.id)+'">'+esc(P.fullOf(t))+'<small>'+[t.b?'مواليد '+t.b:'',t.kids.length?'من أبنائه: '+esc(t.kids.slice(0,3).map(function(k){return k.name}).join('، ')):'لا أبناء له في الشجرة'].filter(Boolean).join('، ')+'</small></button>'}).join('')||'<p class="sub" style="padding:12px">لا نتائج.</p>'}
+function ask(t,ph,fn){mode={fn:fn};sht(t,'<input type="text" id="an" maxlength="60" placeholder="'+ph+'" aria-label="'+ph+'"><div class="act"><button class="b bl" data-a="tok">حفظ</button><button class="b" data-a="shut">إلغاء</button></div>');$('an').focus()}
+// حفظ التعديلات: قائمة [معرّف، قيمة أو null]
+function put(ch,msg){
+ var nv=JSON.parse(JSON.stringify(ovr));ch.forEach(function(c){if(c[1]&&Object.keys(c[1]).length)nv[c[0]]=c[1];else delete nv[c[0]]});
+ var fin=function(){ovr=nv;TR=null;$('ov').innerHTML='';mode=null;if(!srv||DEMO)try{localStorage.setItem('jard-ov',JSON.stringify(ovr))}catch(e){}else try{localStorage.removeItem('jard-ov')}catch(e){}draw(true);toast(msg)};
+ if(DEMO||!srv){fin();return}
+ toast('جارٍ الحفظ');ch.reduce(function(p,c){return p.then(function(){return call({a:'tree',k:c[0],v:nv[c[0]]||null}).then(function(r){if(!r.ok)throw 1})})},Promise.resolve()).then(fin).catch(function(e){if(e!==0)toast('لم يُحفظ، حاول مرة أخرى')})}
+function okey(o){return(o.ovs&&o.ovs[0])||o.id}
+function patch(o,x){var e=JSON.parse(JSON.stringify(ovr[okey(o)]||{}));for(var k in x)if(x[k]===null)delete e[k];else e[k]=x[k];return[okey(o),e]}
+function nid(){return'c:'+C.newId().slice(0,12)}
+function treeDl(el){var v=el.dataset.v,t=el.textContent,n='شجرة-'+NAME.replace(/\s+/g,'-')+(to.root?'-فرع-'+P.fullOf(tree().get(to.root)).replace(/\s+/g,'-'):'');el.disabled=true;el.textContent='جارٍ الإعداد';
+ var o={};for(var k in to)o[k]=to[k];o.depth=+to.depth;o.min=+to.min;
+ (v==='pdf'?P.pdf(DR,to.paper):v==='svg'?P.svgBlob(DR):v==='png'?P.raster(DR,'image/png').then(function(r){return r.b}):X.xlsx('raw',{raw:P.rows(tree(),o)},{theme:'green',land:true,title:to.title||'شجرة النسب',sub:'تاريخ التصدير: '+new Date().toLocaleDateString('en-GB')})).then(function(b){return give(b,n+'.'+v)}).then(function(){toast('الملف جاهز')},function(){toast('لم يكتمل الإخراج. جرّب فرعا أصغر أو ملف SVG')}).then(function(){el.disabled=false;el.textContent=t})}
+function treeAct(a,el){
+ var o=el.dataset.id&&tree().get(el.dataset.id),v=el.dataset.v,k=el.dataset.k;
+ if(a==='to'){to[k]=v;if(k==='lay'){to.shape={natural:'leaf',radial:'round',text:'box'}[v]||to.shape}keepO();draw(true)}
+ else if(a==='tg'){to[k]=!to[k];keepO();draw(true)}
+ else if(a==='zi')zoom(1.35);else if(a==='zo')zoom(1/1.35);else if(a==='z0')zfit();
+ else if(a==='zf'){$('tv').classList.toggle('full');document.body.style.overflow=$('tv').classList.contains('full')?'hidden':'';zfit()}
+ else if(a==='tdl')treeDl(el);
+ else if(a==='troot'){to.root=o.id;keepO();$('ov').innerHTML='';draw(true)}
+ else if(a==='tfold'){if(to.fold[o.id])delete to.fold[o.id];else to.fold[o.id]=1;keepO();$('ov').innerHTML='';draw(true)}
+ else if(role!=='owner')return;
+ else if(a==='tsave'){var n=C.clean($('nn').value),b=+$('nb').value.replace(/[٠-٩]/g,function(d){return'٠١٢٣٤٥٦٧٨٩'.indexOf(d)})||0;if(!n){toast('اكتب الاسم');return}if($('nb').value&&(b<1500||b>C.maxYear())){toast('سنة الميلاد غير صحيحة');return}put([patch(o,{n:n===o.ch[0].n&&!o.own?null:n,b:b&&(!o.rec||b!==o.rec.birth)?b:null,d:$('nl').value?1:null})],'حُفظ')}
+ else if(a==='tkid'){var g=el.dataset.g;ask(g==='ذكر'?'ابن جديد لـ '+o.name:'بنت جديدة لـ '+o.name,'الاسم الأول',function(n){put([[nid(),{'new':1,n:n,g:g,p:o.id}]],'أُضيف '+n)})}
+ else if(a==='tup'){ask('اسم أبي '+o.name,'الاسم الأول',function(n){var i=nid(),e={'new':1,n:n};if(o.pa)e.p=o.pa.id;put([[i,e],patch(o,{p:i})],'أُضيف '+n)})}
+ else if(a==='tadd')ask('الجدّ الجامع','اسم الجدّ',function(n){put([[nid(),{'new':1,n:n}]],'أُضيف '+n+'. اربط الفروع به الآن')});
+ else if(a==='tok'){var x=C.clean($('an').value);if(!x){toast('اكتب الاسم');return}mode.fn(x)}
+ else if(a==='tlink')pick(o,'p');else if(a==='tsame')pick(o,'s');
+ else if(a==='tpick'){var q=mode.o;put([mode.m==='p'?patch(q,{p:o.id}):patch(q,{s:o.id})],mode.m==='p'?'صار '+q.name+' ابن '+o.name:'دُمج الاسمان')}
+ else if(a==='tcut')put([patch(o,{p:'-'})],'فُصل عن أبيه');
+ else if(a==='thide'){if(o.own&&o.kids.length){toast('له أبناء في الشجرة. غيّر أباهم أولا');return}put([o.own?[okey(o),null]:patch(o,{x:1})],o.own?'حُذف':'أُخفي من الشجرة')}
+ else if(a==='tshow')put(hid().map(function(h){return patch(h,{x:null})}),'عادت الأسماء المخفية');
+ else if(a==='tundo')put((o.own?[]:o.ovs||[]).concat(o.merged||[]).map(function(i){return[i,null]}),'عاد كما كان')}
 function vSet(){return'<h2>استقبال الاستمارات</h2><section class="card"><div class="row"><div class="nm">'+(closed?'الاستقبال متوقف':'الاستمارة مفتوحة للجميع')+'<small>عند الإيقاف تظهر لمن يفتح الرابط رسالة بانتهاء الاستقبال.</small></div><button class="b '+(closed?'bl':'r')+'" data-a="closed">'+(closed?'فتح الاستقبال':'إيقاف الاستقبال')+'</button></div></section><h2>كلمات المرور</h2><section class="card"><div class="flt"><select id="pr" aria-label="الحساب">'+opt([['viewer','حساب الشيخ: اطلاع وتصدير'],['owner','حساب المدير: كل الصلاحيات']],'viewer')+'</select><input type="password" id="np" autocomplete="new-password" placeholder="8 رموز على الأقل" aria-label="كلمة المرور الجديدة"><button class="b k" data-a="pass">تغيير</button></div></section>'}
 
 function draw(keep){
- var y=scrollY,rv=D.dups.exact.length+D.dups.maybe.length+D.odd.length,tabs=[['sum','الخلاصة'],['fam','العوائل'],['ppl','الأفراد'],['rev','المراجعة'+(rv?' <i>'+rv+'</i>':'')],['ex','تصدير إكسل']];if(role==='owner')tabs.push(['set','الإعدادات']);
- app.innerHTML='<header class="top"><div><b>لوحة جرد '+esc(NAME)+'</b>'+(DEMO?'<span class="pv">بيانات وهمية</span>':'<button data-a="reload">تحديث</button><button data-a="out">خروج</button>')+'</div></header><main class="wrap"><nav class="tabs">'+tabs.map(function(t){return'<button class="tab'+(ui.tab===t[0]?' on':'')+'" data-a="tab" data-v="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</nav>'+{sum:vSum,fam:vFam,ppl:vPpl,rev:vRev,ex:vEx,set:vSet}[ui.tab]()+'<p class="foot">برمجة البروفيسور عماد محمد فرحان السويداوي</p></main>';
+ var y=scrollY,rv=D.dups.exact.length+D.dups.maybe.length+D.odd.length,tabs=[['sum','الخلاصة'],['fam','العوائل'],['ppl','الأفراد'],['rev','المراجعة'+(rv?' <i>'+rv+'</i>':'')],['tree','شجرة النسب'],['ex','تصدير إكسل']];if(role==='owner')tabs.push(['set','الإعدادات']);
+ app.innerHTML='<header class="top"><div><b>لوحة جرد '+esc(NAME)+'</b>'+(DEMO?'<span class="pv">بيانات وهمية</span>':'<button data-a="reload">تحديث</button><button data-a="out">خروج</button>')+'</div></header><main class="wrap"><nav class="tabs">'+tabs.map(function(t){return'<button class="tab'+(ui.tab===t[0]?' on':'')+'" data-a="tab" data-v="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</nav>'+{sum:vSum,fam:vFam,ppl:vPpl,rev:vRev,tree:vTree,ex:vEx,set:vSet}[ui.tab]()+'<p class="foot">برمجة البروفيسور عماد محمد فرحان السويداوي</p></main>';
  var on=app.querySelector('.tab.on');if(on){var n=on.parentNode;n.scrollLeft+=on.getBoundingClientRect().left-n.getBoundingClientRect().left-(n.clientWidth-on.clientWidth)/2}
- scrollTo(0,keep?y:0)}
+ scrollTo(0,keep?y:0);if(ui.tab==='tree')paint()}
 function fam(id){return fams.filter(function(f){return f.id===id})[0]}
 function show(f){ov.innerHTML='<div class="bg" data-a="bg"><div class="sheet" role="dialog" aria-modal="true" aria-label="تفاصيل العائلة"><h2 style="margin-top:0">العائلة '+f.no+': '+esc(f.h)+'</h2><section class="card">'+C.people([f],new Date().getFullYear()).map(function(p){return'<div class="row"><div class="nm">'+esc(p.name)+'<small>'+(p.i&&p.full!==p.name?esc(p.full)+'، ':'')+'مواليد '+p.birth+'، العمر '+p.age+'</small></div><span class="pill '+(p.blood?'g':'')+'">'+(p.rel===C.HEAD&&p.sex==='أنثى'?'ربّة العائلة':p.rel)+'</span></div>'}).join('')+'</section><div class="act">'+(role==='owner'?'<button class="b bl" data-a="edit" data-id="'+f.id+'">تعديل</button><button class="b r" data-a="del" data-id="'+f.id+'">حذف العائلة</button>':'')+'<button class="b" data-a="shut">إغلاق</button></div></div></div>'}
 var E=null;
@@ -162,18 +252,18 @@ function yrs(v){var l=[];for(var y=C.maxYear();y>=1920;y--)l.push([y,y]);return 
 function edit(){ov.innerHTML='<div class="bg"><div class="sheet" role="dialog" aria-modal="true" aria-label="تعديل"><h2 style="margin-top:0">تعديل العائلة '+E.no+'</h2><div class="er"><input type="text" data-k="h" aria-label="رب العائلة" value="'+esc(E.h)+'"><select data-k="s" aria-label="الجنس">'+opt([['ذكر','رب العائلة'],['أنثى','ربّة العائلة']],E.s)+'</select><select data-k="b" aria-label="المواليد">'+yrs(E.b)+'</select></div>'+E.m.map(function(m,i){return'<div class="er"><input type="text" data-i="'+i+'" data-k="0" aria-label="الاسم" value="'+esc(m[0])+'"><select data-i="'+i+'" data-k="1" aria-label="الصلة">'+opt((J.RELATIONS.indexOf(m[1])<0?[m[1]]:[]).concat(J.RELATIONS).map(function(r){return[r,r]}),m[1])+'</select><select data-i="'+i+'" data-k="2" aria-label="المواليد">'+yrs(m[2])+'</select><button class="b r" data-a="em" data-i="'+i+'" aria-label="حذف الفرد">×</button></div>'}).join('')+'<div class="act"><button class="b" data-a="ea">إضافة فرد</button><button class="b bl" data-a="es">حفظ التعديل</button><button class="b" data-a="shut">إلغاء</button></div></div></div>'}
 function act(b,done,msg){if(DEMO){done();ref();draw(true);toast(msg);return}
  call(b).then(function(r){if(!r.ok){toast({short:'كلمة المرور قصيرة، اجعلها 8 رموز على الأقل',same:'اختر كلمة مختلفة عن كلمة الحساب الآخر'}[r.e]||'لم يتم الحفظ، حاول مرة أخرى');return}done();ref();draw(true);toast(msg)}).catch(function(e){if(e!==0)toast('تعذّر الاتصال، حاول مرة أخرى')})}
+function give(b,fn){if(saver)return saver.save({filename:fn,data:b});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},9000)}
 function dl(el){
  el.disabled=true;el.textContent='جارٍ إعداد الملف';var d=exData(),o=exO(),fn=(X.TYPES[ex.type][0]+' '+new Date().toLocaleDateString('en-CA')).replace(/\s+/g,'-')+'.'+ex.fmt;
  Promise.resolve(ex.fmt==='csv'?X.csv(ex.type,d,o):X.xlsx(ex.type,d,o)).then(function(b){
-  if(saver)return saver.save({filename:fn,data:b});
-  var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},9000)
+  return give(b,fn)
  }).then(function(){toast('الملف جاهز')},function(){toast('لم يُنزَّل الملف، حاول مرة أخرى')}).then(function(){el.disabled=false;el.textContent='تنزيل الملف'})}
 
 document.addEventListener('submit',function(ev){ev.preventDefault();if(ev.target.id!=='lf')return;var p=$('pw').value;ev.target.querySelector('button').disabled=true;C.api({a:'login',p:p}).then(function(r){if(!r.ok){login(r.e==='locked'?'محاولات كثيرة. انتظر ربع ساعة.':'كلمة المرور غير صحيحة');return}T=r.t;try{sessionStorage.setItem('jard-t',T)}catch(e){}load()},function(){login('تعذّر الاتصال بالخادم')})});
 var tm;document.addEventListener('input',function(ev){var t=ev.target;if(t.id==='q'){clearTimeout(tm);tm=setTimeout(function(){ui.q=t.value;ui.n=60;draw(true);var q=$('q');q.focus();q.setSelectionRange(q.value.length,q.value.length)},300)}
- if(t.id==='et')ex.title=t.value;
+ if(t.id==='et')ex.title=t.value;if(t.id==='tt'){to.title=t.value;keepO();clearTimeout(tm);tm=setTimeout(paint,300)}if(t.id==='pq')pres(t.value);
  if(E&&t.dataset.k&&t.tagName!=='BUTTON'){var v=t.value;if(t.dataset.i===undefined)E[t.dataset.k]=t.dataset.k==='b'?+v:v;else E.m[+t.dataset.i][+t.dataset.k]=t.dataset.k==='2'?+v:v}});
-document.addEventListener('change',function(ev){var t=ev.target;if(t.dataset.f){ui[t.dataset.f]=t.value;ui.n=60;draw(true)}if(t.dataset.e){var k=t.dataset.e;ex[k]=k==='once'||k==='land'?!!t.value:t.value;draw(true)}});
+document.addEventListener('change',function(ev){var t=ev.target;if(t.dataset.t){to[t.dataset.t]=t.value;keepO();draw(true)}if(t.dataset.f){ui[t.dataset.f]=t.value;ui.n=60;draw(true)}if(t.dataset.e){var k=t.dataset.e;ex[k]=k==='once'||k==='land'?!!t.value:t.value;draw(true)}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){ov.innerHTML='';E=null}});
 document.addEventListener('click',function(ev){
  var el=ev.target.closest('[data-a]');if(!el)return;var a=el.dataset.a,v=el.dataset.v,f=el.dataset.id&&fam(el.dataset.id);
@@ -199,6 +289,7 @@ document.addEventListener('click',function(ev){
  else if(a==='ex'){ex[el.dataset.k]=v;draw(true)}
  else if(a==='col'){var x=ex.cols.indexOf(el.dataset.k);if(x>=0){if(ex.cols.length>1)ex.cols.splice(x,1)}else ex.cols.push(el.dataset.k);draw(true)}
  else if(a==='dl')dl(el);
+ else treeAct(a,el);
 });
 if(DEMO||T)load();else login();
 })();
